@@ -5,6 +5,8 @@ import { CartProvider } from "@/components/CartProvider";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
+import Script from "next/script";
+import { ghl } from "@/lib/ghl";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { defaultShareImage } from "@/lib/metadata";
@@ -69,6 +71,8 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <SiteFooter lang="en" />
         </CartProvider>
+        {/* GoHighLevel external tracking, on every page. */}
+        <Script src={ghl.trackingScriptSrc} data-tracking-id={ghl.trackingId} strategy="afterInteractive" />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
       </body>

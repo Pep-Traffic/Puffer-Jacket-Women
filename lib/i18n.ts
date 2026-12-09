@@ -46,6 +46,8 @@ export type Strings = {
   emailPlaceholder: string;
   subscribe: string;
   subscribed: string;
+  subscribeError: string;
+  sending: string;
   colShop: string;
   colCare: string;
   colInfo: string;
@@ -101,7 +103,9 @@ const en: Strings = {
   joinBody: "Product updates and seasonal news as the collection launches.",
   emailPlaceholder: "Enter your email address",
   subscribe: "Subscribe",
-  subscribed: "Your email app opens to finish the sign-up. The newsletter goes live at launch.",
+  subscribed: "Thank you. Your email is on the list for product news.",
+  subscribeError: "We could not save your email. Please try again.",
+  sending: "Sending...",
   colShop: "Shop",
   colCare: "Customer care",
   colInfo: "Information",
@@ -162,7 +166,9 @@ const ur: Strings = {
   joinBody: "مجموعے کے آغاز پر مصنوعات کی تازہ معلومات اور موسمی خبریں۔",
   emailPlaceholder: "اپنا ای میل پتہ لکھیں",
   subscribe: "سبسکرائب کریں",
-  subscribed: "آپ کی ای میل ایپ سائن اپ مکمل کرنے کے لیے کھلے گی۔ نیوز لیٹر لانچ پر شروع ہوگا۔",
+  subscribed: "شکریہ، آپ کا ای میل فہرست میں شامل کر دیا گیا ہے۔",
+  subscribeError: "ہم آپ کا ای میل محفوظ نہیں کر سکے۔ دوبارہ کوشش کریں۔",
+  sending: "بھیجا جا رہا ہے...",
   colShop: "خریداری",
   colCare: "کسٹمر کیئر",
   colInfo: "معلومات",
@@ -231,7 +237,9 @@ const ar: Strings = {
   joinBody: "تحديثات المنتجات والأخبار الموسمية مع إطلاق المجموعة.",
   emailPlaceholder: "أدخل عنوان بريدك الإلكتروني",
   subscribe: "اشترك",
-  subscribed: "سيفتح تطبيق البريد لإكمال الاشتراك. تبدأ النشرة البريدية عند الإطلاق.",
+  subscribed: "شكرًا لك. تمت إضافة بريدك الإلكتروني إلى القائمة.",
+  subscribeError: "تعذّر حفظ بريدك الإلكتروني. حاولي مرة أخرى.",
+  sending: "جارٍ الإرسال...",
   colShop: "المتجر",
   colCare: "خدمة العملاء",
   colInfo: "معلومات",
@@ -300,7 +308,9 @@ const hi: Strings = {
   joinBody: "कलेक्शन लॉन्च होने पर प्रोडक्ट अपडेट और मौसमी खबरें।",
   emailPlaceholder: "अपना ईमेल पता लिखें",
   subscribe: "सब्सक्राइब करें",
-  subscribed: "साइन-अप पूरा करने के लिए आपका ईमेल ऐप खुलेगा। न्यूज़लेटर लॉन्च पर शुरू होगा।",
+  subscribed: "धन्यवाद। आपका ईमेल सूची में जोड़ दिया गया है।",
+  subscribeError: "आपका ईमेल सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।",
+  sending: "भेजा जा रहा है...",
   colShop: "खरीदारी",
   colCare: "ग्राहक सेवा",
   colInfo: "जानकारी",

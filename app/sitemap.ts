@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    ...["/", "/shop", "/guide", "/size-guide", "/faq", "/about"].map((path) => page(path)),
+    ...["/", "/shop", "/guide", "/size-guide", "/faq", "/about", "/contact"].map((path) => page(path)),
     ...guides.map((g) => ({ ...page(`/guide/${g.slug}`, [g.image.src]), lastModified: g.updated })),
     ...stockedCategories().map((c) => page(`/category/${c.slug}`, [photoForCategory(c).src])),
     ...products.map((p) =>

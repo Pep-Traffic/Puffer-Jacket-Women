@@ -61,7 +61,7 @@ export default function SiteFooter({ lang = "en" }: { lang?: Locale }) {
     {
       title: s.colCare,
       links: [
-        { href: `mailto:${site.contactEmail}`, label: s.linkContact },
+        { href: "/contact", label: s.linkContact },
         { href: L("/faq"), label: s.linkQuestions },
         { href: L("/size-guide"), label: s.linkSize },
         { href: L("/cart"), label: s.linkBag },

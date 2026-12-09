@@ -6676,3 +6676,10 @@ button.swatch {
   border-radius: 48px;
   box-shadow: 0 8px 18px rgba(89, 99, 59, 0.3);
 }
+
+/* Booking calendar embed */
+.booking {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+}

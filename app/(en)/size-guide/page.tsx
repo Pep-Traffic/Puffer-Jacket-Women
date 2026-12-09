@@ -8,6 +8,7 @@ import CompareTable from "@/components/CompareTable";
 import JsonLd from "@/components/JsonLd";
 import { FaqList } from "@/components/FaqList";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
+import BookingCalendar from "@/components/BookingCalendar";
 
 export const metadata: Metadata = pageMetadata({
   title: "Puffer jacket size guide for women",
@@ -173,6 +174,18 @@ export default function SizeGuidePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <FaqList items={faqGroups[1].items} />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--tint" aria-labelledby="book-heading">
+        <div className="container">
+          <Reveal className="section-intro">
+            <h2 id="book-heading"><Split>Book a time with us</Split></h2>
+            <p>Choose a time that suits you. Pick a slot below and we will see you then.</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <BookingCalendar />
           </Reveal>
         </div>
       </section>

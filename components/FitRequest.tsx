@@ -1,29 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
+import { trackFormSubmission } from "@/lib/ghl";
 
-// No server is connected yet, so the form opens a drafted email instead of
-// posting data. Swap this for a real endpoint when one exists.
+// The fit request goes to GoHighLevel as a contact with the fit answers in
+// custom fields. Field keys match the fields created in the GHL sub-account.
 export default function FitRequest() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const body = [
-      `Name: ${d.get("first")} ${d.get("last")}`,
-      `Email: ${d.get("email")}`,
-      `Height and usual size: ${d.get("size")}`,
-      `Piece I am after: ${d.get("piece")}`,
-      `Weather: ${d.get("weather")}`,
-      "",
-      `${d.get("notes") ?? ""}`,
-    ].join("\n");
-    window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
-      "Fit request",
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const d = new FormData(form);
+    const get = (name: string) => String(d.get(name) ?? "");
+
+    setStatus("sending");
+    const ok = await trackFormSubmission({
+      formId: "Fit Request",
+      formData: {
+        first_name: get("first"),
+        last_name: get("last"),
+        email: get("email"),
+        phone: get("phone"),
+        "contact.fit_height_and_usual_size": get("size"),
+        "contact.fit_piece_wanted": get("piece"),
+        "contact.fit_coldest_weather": get("weather"),
+        "contact.fit_notes": get("notes"),
+      },
+      formLabels: {
+        first_name: "First Name",
+        last_name: "Last Name",
+        email: "Email Address",
+        phone: "Phone Number",
+        "contact.fit_height_and_usual_size": "Height and usual size",
+        "contact.fit_piece_wanted": "Piece you want",
+        "contact.fit_coldest_weather": "Coldest weather you plan to wear it in",
+        "contact.fit_notes": "Anything else",
+      },
+    });
+
+    if (ok) {
+      form.reset();
+      setStatus("sent");
+    } else {
+      setStatus("error");
+    }
   }
 
   return (
@@ -38,10 +59,16 @@ export default function FitRequest() {
           <input name="last" required autoComplete="family-name" />
         </label>
       </div>
-      <label>
-        Email address
-        <input name="email" type="email" required autoComplete="email" />
-      </label>
+      <div className="fit-form__row">
+        <label>
+          Email address
+          <input name="email" type="email" required autoComplete="email" />
+        </label>
+        <label>
+          Phone number
+          <input name="phone" type="tel" required autoComplete="tel" placeholder="+1 555 000 0000" />
+        </label>
+      </div>
       <div className="fit-form__row">
         <label>
           Height and usual size
@@ -69,13 +96,15 @@ export default function FitRequest() {
         Anything else
         <textarea name="notes" rows={3} />
       </label>
-      <button type="submit" className="btn">
-        Send fit request
+      <button type="submit" className="btn" disabled={status === "sending"}>
+        {status === "sending" ? "Sending..." : "Send fit request"}
       </button>
       <p className="fit-form__note" role="status">
-        {sent
-          ? "Your email app should have opened with the request ready to send."
-          : "This opens a drafted email to our team. We reply personally."}
+        {status === "sent"
+          ? "Thank you. We have your fit request and will reply personally."
+          : status === "error"
+            ? "We could not send your request. Please check your connection and try again."
+            : "We reply personally to every fit request."}
       </p>
     </form>
   );

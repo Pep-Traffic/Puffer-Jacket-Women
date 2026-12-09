@@ -6,6 +6,8 @@ import { CartProvider } from "@/components/CartProvider";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
+import Script from "next/script";
+import { ghl } from "@/lib/ghl";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { dirOf, indexedLocales, isLocale, t, translatedLocales, type Locale } from "@/lib/i18n";
@@ -82,6 +84,8 @@ export default async function LocaleLayout({
           </main>
           <SiteFooter lang={lang} />
         </CartProvider>
+        {/* GoHighLevel external tracking, on every page. */}
+        <Script src={ghl.trackingScriptSrc} data-tracking-id={ghl.trackingId} strategy="afterInteractive" />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
       </body>
