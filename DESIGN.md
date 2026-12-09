@@ -211,7 +211,7 @@ Every font size in the stylesheet is one of these named steps. Nothing is set by
 - **Container:** maximum 1360px, with a horizontal gutter of clamp(20px, 4vw, 48px).
 - **Section rhythm:** section padding is clamp(80px, 10vw, 136px). Section intros sit 40 to 64px above their content.
 - **Hero:** two columns (text and a 4:5 photograph). The photograph is capped by viewport height, so the first screen shows the headline, the actions and the top of the category row at 1440 by 900.
-- **Category bento:** a 12-column grid. Long sleeve takes seven columns across two rows; sleeveless and short sleeve take five columns each; caps and accessories take six columns each.
+- **Category bento:** a 12-column grid. Long sleeve takes seven columns across two rows; sleeveless takes five columns; caps and accessories take six columns each.
 - **Layering stack:** three cards pin as the reader scrolls on desktop. Each card sits 16px lower than the one before, and the card beneath eases back as the next arrives.
 - **Products:** four columns on desktop, three at 1100px and below, two on tablet and phone.
 - **Tablet and phone (900px and below):** single-column hero, categories and split sections; the layering stack becomes static cards; the steps line hides.

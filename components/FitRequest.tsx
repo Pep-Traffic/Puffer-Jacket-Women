@@ -52,7 +52,6 @@ export default function FitRequest() {
           <select name="piece" defaultValue="Long sleeve puffer">
             <option>Long sleeve puffer</option>
             <option>Sleeveless vest</option>
-            <option>Short sleeve layer</option>
             <option>Cap or hat</option>
             <option>Accessories</option>
           </select>

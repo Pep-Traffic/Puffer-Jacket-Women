@@ -101,8 +101,8 @@ export default function SizeGuidePage() {
             <h2 id="between-heading"><Split>If you are between sizes</Split></h2>
             <p className="prose prose--small">
               Choose the larger size for layered pieces such as puffers, because they need room over a knit. Choose
-              the smaller size for a short sleeve layer that you plan to wear close to the body, because it should lie
-              flat under a coat.
+              the smaller size for a vest that you plan to wear close to the body, because it should lie flat under a
+              coat.
             </p>
             <p className="prose prose--small">
               If you are still unsure, compare your measurements with a jacket you already own and like, rather than
@@ -125,7 +125,6 @@ export default function SizeGuidePage() {
               rows={[
                 ["Long sleeve", "Sleeve length with your arms lifted", "A fine knit or shirt underneath"],
                 ["Sleeveless", "Armhole closeness and waistband length", "A shirt or knit under the vest"],
-                ["Short sleeve", "Sleeve ends above the elbow", "A jacket or coat worn over it"],
                 ["Caps and hats", "A snug fit above the ears", "Hair and any hood underneath"],
               ]}
             />

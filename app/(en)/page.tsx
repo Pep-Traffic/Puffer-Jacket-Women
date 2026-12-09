@@ -56,8 +56,8 @@ const layers: Layer[] = [
   {
     name: "Base layer",
     title: "Start close to the skin",
-    body: "A short sleeve layer or a fine knit keeps warmth close to the body without adding bulk.",
-    photo: photos.shortSleeve,
+    body: "A fine knit or a shirt keeps warmth close to the body without adding bulk.",
+    photo: photos.accessoriesKnit,
   },
   {
     name: "Middle layer",
@@ -104,10 +104,10 @@ const useCases = [
   {
     icon: <Sun size={26} aria-hidden="true" />,
     title: "Mild mornings",
-    body: "A short sleeve layer under an open jacket works from breakfast through to the afternoon.",
-    href: "/guide#layering",
-    label: "Read about layering",
-    photo: photos.shortSleeve,
+    body: "A sleeveless puffer over a light knit works from breakfast through to the afternoon.",
+    href: "/category/sleeveless",
+    label: "Shop sleeveless",
+    photo: photos.whiteQuilted,
     position: "50% 35%",
   },
 ];
@@ -147,7 +147,7 @@ const steps = [
   {
     icon: <TShirt size={24} aria-hidden="true" />,
     title: "Choose the sleeve length",
-    body: "Long sleeve for full cover, sleeveless for layering, short sleeve for mild weather.",
+    body: "Long sleeve for full cover, sleeveless for layering and mild weather.",
   },
   {
     icon: <Snowflake size={24} aria-hidden="true" />,
@@ -231,7 +231,6 @@ export default function HomePage() {
           slides={[
             { src: "/videos/lux-1.mp4", poster: "/videos/lux-1.webp", label: "Long sleeve", alt: "Woman in a mustard puffer jacket on a forest path. Long sleeve puffer jackets." },
             { src: "/videos/lux-2.mp4", poster: "/videos/lux-2.webp", label: "Caps and hats", alt: "Woman in a dark cap and wool coat in falling snow. Caps, hats and scarves." },
-            { src: "/videos/lux-3.mp4", poster: "/videos/lux-3.webp", label: "Short sleeve", alt: "Woman in a striped knit top and grey shorts. Light short sleeve layers." },
           ]}
         />
       </section>
@@ -240,7 +239,6 @@ export default function HomePage() {
         items={[
           "Long sleeve",
           "Sleeveless",
-          "Short sleeve",
           "Caps and hats",
           "Accessories",
           "Layering",

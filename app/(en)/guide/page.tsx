@@ -27,7 +27,7 @@ const sections = [
   { id: "fill", title: "Fill: down or synthetic" },
   { id: "shell", title: "Shell fabric and closure" },
   { id: "cut", title: "Sleeve length and cut" },
-  { id: "layering", title: "Layering with vests and short sleeves" },
+  { id: "layering", title: "Layering with vests" },
   { id: "head", title: "Caps, hats and scarves" },
   { id: "fit", title: "Check the fit" },
   { id: "care", title: "Care that keeps the loft" },
@@ -82,8 +82,7 @@ export default function GuidePage() {
           <Reveal>
             <h1><Split>How to choose a puffer jacket for women</Split></h1>
             <p className="hero__lede">
-              A practical guide to warmth, fill, fit and layering, for women's puffer jackets, vests, short sleeve layers, caps and
-              accessories.
+              A practical guide to warmth, fill, fit and layering, for women's puffer jackets, vests, caps and accessories.
             </p>
           </Reveal>
 
@@ -110,7 +109,7 @@ export default function GuidePage() {
                   caption="Quick picks by weather"
                   columns={["Weather", "Start with", "Add"]}
                   rows={[
-                    ["Mild and dry", "A short sleeve layer", "A vest or a light knit"],
+                    ["Mild and dry", "A fine knit or a shirt", "A sleeveless puffer if it turns cool"],
                     ["Cool and breezy", "A sleeveless puffer or a long sleeve jacket", "A fine knit underneath"],
                     ["Cold and dry", "A long sleeve puffer with a fuller fill", "A knit cap and a scarf"],
                     ["Wet and windy", "A hooded puffer with a water-resistant shell", "A beanie and gloves"],
@@ -179,16 +178,16 @@ export default function GuidePage() {
 
           <Reveal>
             <section id="layering" className="guide__section" aria-labelledby="layering-heading">
-              <h2 id="layering-heading"><Split>Layering with vests and short sleeves</Split></h2>
+              <h2 id="layering-heading"><Split>Layering with vests</Split></h2>
               <p>
                 Layering is the most flexible way to stay warm. Start with a close-fitting base, add a sleeveless puffer
                 for the core, and finish with a long jacket if the weather turns. A vest keeps the body warm without
                 bulk at the arms.
               </p>
               <p>
-                A short sleeve layer works under a coat on mild days, and it is easy to take off indoors. See the{" "}
-                <Link href="/category/short-sleeve" className="textlink">
-                  short sleeve layers
+                A vest works over a fine knit on mild days, and it is easy to take off indoors. See the{" "}
+                <Link href="/category/sleeveless" className="textlink">
+                  sleeveless vests
                 </Link>{" "}
                 for styling ideas.
               </p>

@@ -964,7 +964,7 @@ textarea {
   font-size: var(--fs-small);
 }
 
-/* Category bento: five cells, each with a photograph */
+/* Category bento: four cells, each with a photograph */
 .bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -976,8 +976,7 @@ textarea {
   grid-row: span 2;
 }
 
-.bento__cell--sleeveless,
-.bento__cell--short-sleeve {
+.bento__cell--sleeveless {
   grid-column: span 5;
 }
 
@@ -2063,7 +2062,6 @@ textarea {
 
   .bento__cell--long-sleeve,
   .bento__cell--sleeveless,
-  .bento__cell--short-sleeve,
   .bento__cell--caps-hats,
   .bento__cell--accessories {
     grid-column: span 1;

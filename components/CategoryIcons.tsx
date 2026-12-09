@@ -1,4 +1,4 @@
-// Line icons for the five categories, drawn in one style: 32px grid, 1.5px
+// Line icons for the four categories, drawn in one style: 32px grid, 1.5px
 // stroke, round joins. Each icon is decorative; the category name beside it
 // carries the meaning.
 const paths: Record<string, React.ReactNode> = {
@@ -14,11 +14,6 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M11 5L9 9V28.5H23V9L21 5Q16 8.5 11 5Z" />
       <path d="M16 8.5V28.5" />
       <path d="M9 17H23" />
-    </>
-  ),
-  "short-sleeve": (
-    <>
-      <path d="M12 4.5Q16 7.5 20 4.5L27.5 8.5L24.5 13.5L22.5 12V28.5H9.5V12L7.5 13.5L4.5 8.5Z" />
     </>
   ),
   "caps-hats": (

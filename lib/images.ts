@@ -52,12 +52,6 @@ export const photos = {
     width: 1000,
     height: 667,
   },
-  shortSleeve: {
-    src: "/images/short-sleeve.webp",
-    alt: "Woman in a striped knit short-sleeve top and grey shorts",
-    width: 1000,
-    height: 1500,
-  },
   accessoriesKnit: {
     src: "/images/accessories-knit.webp",
     alt: "Woman wrapped in a grey knit hood and scarf",

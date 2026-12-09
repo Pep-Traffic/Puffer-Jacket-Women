@@ -188,70 +188,6 @@ export const categories: Category[] = [
     photos: [photos.longSleevePark, photos.longSleeveTrench, photos.longSleeveWhite],
   },
   {
-    slug: "short-sleeve",
-    name: "Short sleeve",
-    title: "Short sleeve layers for women",
-    intro:
-      "Short sleeve quilted layers for women on mild days, indoors and under a coat.",
-    paragraphs: [
-      "A short sleeve layer works where a full puffer would be too much. It is light, easy to carry, and sits neatly under a jacket or a coat.",
-      "These pieces suit changing weather: a cool morning that turns warm, or a heated room where you still want some cover. Choose a close fit to layer under outerwear, and a relaxed fit to wear on its own.",
-      "Check the sleeve length and the hem. The sleeve should end above the elbow, and the hem should sit where your outer layer will not ride up.",
-    ],
-    tips: [
-      "Use it as a base layer under a coat.",
-      "Choose a close fit for layering, and a relaxed fit for wearing alone.",
-      "Pair it with a vest for extra warmth without bulk.",
-    ],
-    bestFor: "Mild days, indoor warmth and layering under a coat",
-    looks: [
-      {
-        title: "Under an open denim jacket",
-        body: "A short sleeve layer under an open denim jacket adds quilted warmth without adding much weight.",
-      },
-      {
-        title: "On its own with a midi skirt",
-        body: "On a mild day, wear it with a midi skirt or relaxed trousers. The short sleeves keep the outfit light.",
-      },
-      {
-        title: "Over a long-sleeve top",
-        body: "Layer it over a long-sleeve top for a transitional look on cooler mornings, then take it off once the day warms up.",
-      },
-    ],
-    checklist: [
-      "Choose a close fit for layering, a relaxed fit for wearing alone.",
-      "Check that the sleeve ends above the elbow.",
-      "Check the hem so it does not ride up under a coat.",
-      "Pick a neutral colour that works with what you already own.",
-    ],
-    materials:
-      "Short sleeve layers are usually lighter than full puffers, with less fill or fewer channels. Lighter shells fold into a bag more easily, and heavier shells resist wind better. Check the fill and shell on the label before you buy.",
-    faqs: [
-      {
-        q: "Is a short sleeve puffer warm enough on its own?",
-        a: "It is best for mild weather. For cold weather, layer it under a coat or a long jacket.",
-      },
-      {
-        q: "What do I wear with a short sleeve layer?",
-        a: "Pair it with high-waisted trousers, a knit underneath, or a long coat over it.",
-      },
-      {
-        q: "Can I wear it indoors?",
-        a: "Yes. Short sleeve layers suit warm rooms, because you can take them off without fuss.",
-      },
-      {
-        q: "Can I wear a short sleeve layer in summer?",
-        a: "It suits cool evenings and air-conditioned rooms. In hot weather, a sleeveless top is more comfortable.",
-      },
-      {
-        q: "Does a short sleeve layer fit under a coat?",
-        a: "Choose a close fit so the coat sleeves sit over it without pulling. Try it on under the coat you plan to wear.",
-      },
-    ],
-    sizing: "apparel",
-    photos: [photos.shortSleeve],
-  },
-  {
     slug: "caps-hats",
     name: "Caps and hats",
     title: "Caps, beanies and hats for women",
@@ -279,7 +215,7 @@ export const categories: Category[] = [
       },
       {
         title: "A bucket hat with a casual layer",
-        body: "A bucket hat adds cover in drizzle. It works well with a short sleeve layer and relaxed trousers.",
+        body: "A bucket hat adds cover in drizzle. It works well with a puffer vest and relaxed trousers.",
       },
     ],
     checklist: [
