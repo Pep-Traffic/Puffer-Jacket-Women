@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, X } from "@phosphor-icons/react";
 import { useCart } from "./CartProvider";
-import Hanger from "./Hanger";
 import { swatchFor } from "@/lib/swatch";
 import type { RailJacket } from "@/lib/catalog";
 
@@ -160,7 +159,6 @@ function JacketView({ jacket }: { jacket: RailJacket }) {
       </div>
 
       <div className="jmodal__hang">
-        <Hanger className="jmodal__hanger" />
         <img className="jmodal__image" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />
       </div>
     </div>

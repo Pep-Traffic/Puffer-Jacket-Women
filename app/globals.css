@@ -7101,7 +7101,7 @@ button.swatch {
   width: auto;
   max-width: 100%;
   max-height: 60vh;
-  margin-top: -40px;
+  margin-top: 0;
   object-fit: contain;
   border-radius: 6px;
   filter: drop-shadow(0 30px 36px rgba(40, 36, 28, 0.22));
@@ -7383,4 +7383,105 @@ body:has(.jmodal[open]) {
   .boxrail__progress span {
     transition: none;
   }
+}
+
+/* Premium product cards: a light panel per piece, with a soft lift on hover */
+.card {
+  position: relative;
+  padding: 12px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f7f4ee 100%);
+  border: 1px solid rgba(32, 35, 31, 0.07);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -34px rgba(32, 35, 31, 0.45);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.6s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(32, 35, 31, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 34px 60px -38px rgba(32, 35, 31, 0.55);
+}
+
+.card .photo {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card .photo__box {
+  border-radius: 16px;
+}
+
+.card__meta {
+  margin-top: 16px;
+  padding: 0 6px 8px;
+  align-items: center;
+}
+
+.card__name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.005em;
+}
+
+.card__colour {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card__price {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.card__arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: #fff;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.card:hover .card__arrow {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__arrow {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Equal-height premium cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card > a {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card > a .card__meta {
+  margin-top: auto;
 }
