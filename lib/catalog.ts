@@ -191,9 +191,9 @@ export const categories: Category[] = [
   {
     slug: "caps-hats",
     name: "Caps and hats",
-    title: "Caps, beanies and hats for women",
+    title: "Women's beanies, bucket hats and winter caps",
     intro:
-      "Knit beanies, quilted caps and bucket hats for women that finish a puffer outfit and keep your head warm.",
+      "Women's knit beanies, quilted caps, bucket hats and winter caps that keep your head warm and finish a puffer outfit.",
     paragraphs: [
       "Your head loses warmth quickly, so a beanie or cap makes a real difference on a cold walk. These pieces are small, but they finish the look and do practical work.",
       "Knit beanies are the warmest option for cold days, and pair well with any puffer. Quilted caps match the puffer collection and keep the wind off your face. Bucket hats add cover in drizzle and suit a relaxed outfit.",
