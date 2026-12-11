@@ -6,6 +6,7 @@ import AddToBag from "./AddToBag";
 import ProductGallery from "./ProductGallery";
 import { Reveal, SettleImage } from "./Motion";
 import type { ColourVariant } from "@/lib/catalog";
+import { priceLabel } from "@/lib/price";
 
 type Props = {
   slug: string;
@@ -17,11 +18,12 @@ type Props = {
   options: ColourVariant[];
   // True when the photos are stock images, which are labelled as such.
   stock: boolean;
+  price: number | null;
 };
 
 // The product's purchase area: its photos, its colours and the add-to-bag form.
 // Choosing a colour swaps the photos and the colour sent to the bag together.
-export default function ProductPurchase({ slug, name, summary, categoryName, sizing, sizes, options, stock }: Props) {
+export default function ProductPurchase({ slug, name, summary, categoryName, sizing, sizes, options, stock, price }: Props) {
   const [active, setActive] = useState(0);
   const current = options[active] ?? options[0];
 
@@ -54,7 +56,7 @@ export default function ProductPurchase({ slug, name, summary, categoryName, siz
         <div className="pdp__pricebox">
           <Tag size={26} aria-hidden="true" />
           <div>
-            <p className="pdp__price">Price to confirm</p>
+            <p className="pdp__price">{priceLabel(price)}</p>
             <p className="pdp__note">
               <Info size={16} aria-hidden="true" />
               Price, materials and sizing are confirmed before launch.

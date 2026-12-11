@@ -55,13 +55,33 @@ export default async function ProductPage({ params }: { params: Params }) {
   const position = siblings.findIndex((p) => p.slug === product.slug);
   const related = [...siblings.slice(position + 1), ...siblings.slice(0, position)].slice(0, 3);
 
-  const { length, neck, front, pockets, quilting } = product.details;
+  const { length = "Waist", neck = "", front = "", pockets = "", quilting = "", style = "" } = product.details;
   const colours = colourOptionsFor(product).map((o) => o.colour);
   const sizeRange = sizesFor(product.category);
   const guideLinks = guidesForProduct(product.slug);
+  const oneSize = category.sizing === "one-size";
   const hasHood = /\bhood\b/i.test(neck);
 
-  const questions = [
+  const questions = oneSize
+    ? [
+        {
+          q: `What is the ${product.name} made to look like?`,
+          a: `${style}. ${product.summary}`,
+        },
+        {
+          q: `What size is the ${product.name}?`,
+          a: "It is listed as one size, so it suits most adults. Check the size guide if you want to compare with a hat you already own.",
+        },
+        {
+          q: `What colours is the ${product.name} listed in?`,
+          a: `It is listed in ${colours.join(" and ").toLowerCase()}.`,
+        },
+        {
+          q: "How should I store it?",
+          a: "Keep it in a dry place, shaped on a shelf or a hook, so the brim and the knit hold their form.",
+        },
+      ]
+    : [
     {
       q: `What length is the ${product.name}?`,
       a: `The ${product.name} is ${length === "Longline" ? "a longline coat" : `cut to the ${length.toLowerCase()}`}.`,
@@ -103,6 +123,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       </div>
 
       <ProductPurchase
+        price={product.price}
         slug={product.slug}
         name={product.name}
         summary={product.summary}
@@ -123,8 +144,8 @@ export default async function ProductPage({ params }: { params: Params }) {
           </Reveal>
           <Reveal delay={0.05} className="pdp-details__body">
             <p className="prose">
-              {product.summary} It is a women&apos;s style in {colours.join(" and ").toLowerCase()}. Shell and fill are
-              still to be confirmed.
+              {product.summary} It is a women&apos;s style in {colours.join(" and ").toLowerCase()}.{" "}
+              {oneSize ? "Material is still to be confirmed." : "Shell and fill are still to be confirmed."}
             </p>
             <p className="prose">{category.paragraphs[2]}</p>
             {category.looks.map((look) => (
@@ -135,20 +156,31 @@ export default async function ProductPage({ params }: { params: Params }) {
             <dl className="specs">
               <dt>Colour</dt>
               <dd>{colours.join(", ")}</dd>
-              <dt>Length</dt>
-              <dd>{length}</dd>
-              <dt>Collar or hood</dt>
-              <dd>{neck}</dd>
-              <dt>Front</dt>
-              <dd>{front}</dd>
-              <dt>Pockets</dt>
-              <dd>{pockets}</dd>
-              <dt>Quilting</dt>
-              <dd>{quilting}</dd>
-              <dt>Shell</dt>
-              <dd>To confirm</dd>
-              <dt>Fill</dt>
-              <dd>To confirm</dd>
+              {oneSize ? (
+                <>
+                  <dt>Style</dt>
+                  <dd>{style}</dd>
+                  <dt>Material</dt>
+                  <dd>To confirm</dd>
+                </>
+              ) : (
+                <>
+                  <dt>Length</dt>
+                  <dd>{length}</dd>
+                  <dt>Collar or hood</dt>
+                  <dd>{neck}</dd>
+                  <dt>Front</dt>
+                  <dd>{front}</dd>
+                  <dt>Pockets</dt>
+                  <dd>{pockets}</dd>
+                  <dt>Quilting</dt>
+                  <dd>{quilting}</dd>
+                  <dt>Shell</dt>
+                  <dd>To confirm</dd>
+                  <dt>Fill</dt>
+                  <dd>To confirm</dd>
+                </>
+              )}
               <dt>Care</dt>
               <dd>Follow the care label</dd>
               <dt>Sizing</dt>

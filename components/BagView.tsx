@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import { photoForProduct, productBySlug } from "@/lib/catalog";
+import { priceLabel } from "@/lib/price";
 import PhotoFrame from "./PhotoFrame";
 import { useCart } from "./CartProvider";
 
 export default function BagView() {
   const { items, count, setQty, remove } = useCart();
+  // The subtotal is shown only when every item in the bag has a price.
+  const prices = items.map((item) => productBySlug(item.slug)?.price ?? null);
+  const subtotal = prices.every((p) => typeof p === "number")
+    ? items.reduce((sum, item, i) => sum + (prices[i] as number) * item.qty, 0)
+    : null;
 
   if (items.length === 0) {
     return (
@@ -43,7 +49,7 @@ export default function BagView() {
                 <p className="muted" style={{ marginTop: 6, fontSize: 14 }}>
                   {item.colour}, size {item.size}
                 </p>
-                <p style={{ marginTop: 12, fontSize: 14 }}>Price to confirm</p>
+                <p style={{ marginTop: 12, fontSize: 14 }}>{priceLabel(productBySlug(item.slug)?.price)}</p>
                 <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 16 }}>
                   <label className="label" htmlFor={`qty-${item.slug}-${item.size}`}>
                     Qty
@@ -75,10 +81,12 @@ export default function BagView() {
 
       <div className="summary-box">
         <p className="label">Subtotal</p>
-        <p style={{ marginTop: 10, fontSize: 18 }}>To confirm</p>
-        <p className="muted" style={{ marginTop: 10, fontSize: 14 }}>
-          Prices are placeholders until the catalogue is confirmed. Totals appear once real prices are added.
-        </p>
+        <p style={{ marginTop: 10, fontSize: 18 }}>{subtotal === null ? "To confirm" : `$${subtotal}`}</p>
+        {subtotal === null ? (
+          <p className="muted" style={{ marginTop: 10, fontSize: 14 }}>
+            Some pieces in your bag have no price yet. The subtotal appears once every piece is priced.
+          </p>
+        ) : null}
         <div style={{ marginTop: 24 }}>
           <Link href="/checkout" className="btn btn--accent">
             Continue to checkout

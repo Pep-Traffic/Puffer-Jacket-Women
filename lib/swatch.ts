@@ -19,6 +19,11 @@ export const SWATCH: Record<string, string> = {
   "Burgundy Red": "#8a1c2b",
   "Olive Green": "#55602f",
   "Deep Plum": "#4a1638",
+  Oatmeal: "#d6c5a6",
+  Taupe: "#8c7b6e",
+  Camel: "#b98a55",
+  "Forest Green": "#2e5a3c",
+  Cream: "#efe6d2",
 };
 
 export function swatchFor(colour: string): string {

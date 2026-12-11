@@ -41,8 +41,18 @@ export function GET() {
     const colours = colourOptionsFor(p).map((o) => o.colour).join(", ");
     const sizes = sizesFor(p.category);
     const d = p.details;
+    const detail = [
+      d.length && `Length: ${d.length}`,
+      d.neck && `Collar or hood: ${d.neck}`,
+      d.front && `Front: ${d.front}`,
+      d.pockets && `Pockets: ${d.pockets}`,
+      d.style && `Style: ${d.style}`,
+    ]
+      .filter(Boolean)
+      .join(". ");
+    const sizeText = sizes.length === 1 ? sizes[0] : `${sizes[0]} to ${sizes[sizes.length - 1]}`;
     lines.push(
-      `- [${p.name}](${absoluteUrl(`/product/${p.slug}`)}): ${p.summary} Colour: ${colours}. Length: ${d.length}. Collar or hood: ${d.neck}. Front: ${d.front}. Pockets: ${d.pockets}. Sizes: ${sizes[0]} to ${sizes[sizes.length - 1]}.`,
+      `- [${p.name}](${absoluteUrl(`/product/${p.slug}`)}): ${p.summary} Colour: ${colours}. ${detail ? `${detail}. ` : ""}Sizes: ${sizeText}.`,
     );
   }
   lines.push("");

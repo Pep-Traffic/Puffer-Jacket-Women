@@ -17,7 +17,7 @@ import {
   TShirt,
   Wind,
 } from "@phosphor-icons/react/dist/ssr";
-import { categories, photoForCategory, products } from "@/lib/catalog";
+import { categories, photoForCategory, products, railJackets } from "@/lib/catalog";
 import { photos } from "@/lib/images";
 import { faqs } from "@/lib/faq";
 import { guides } from "@/lib/guides";
@@ -34,6 +34,7 @@ import Glossary from "@/components/Glossary";
 import HeroReel from "@/components/HeroReel";
 import FitRequest from "@/components/FitRequest";
 import DayPlanner from "@/components/DayPlanner";
+import JacketRail from "@/components/JacketRail";
 import DetailZoom from "@/components/DetailZoom";
 import ScrollRow from "@/components/ScrollRow";
 import { FaqList } from "@/components/FaqList";
@@ -278,6 +279,16 @@ export default function HomePage() {
             })}
           </ul>
         </div>
+      </section>
+
+      <section className="section" aria-labelledby="rail-heading">
+        <div className="container">
+          <Reveal className="section-intro">
+            <h2 id="rail-heading"><Split>Browse the jacket rail</Split></h2>
+            <p>Hover a jacket to see its front. Open one for its details, sizes and the bag.</p>
+          </Reveal>
+        </div>
+        <JacketRail jackets={railJackets()} />
       </section>
 
       <section className="section section--tint" aria-labelledby="usecases-heading">

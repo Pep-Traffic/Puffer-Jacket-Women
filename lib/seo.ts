@@ -53,7 +53,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
 export function productSchema(product: Product, category: Category) {
   const url = absoluteUrl(`/product/${product.slug}`);
   const options = colourOptionsFor(product);
-  const { length, neck, front, pockets, quilting } = product.details;
+  const { length, neck, front, pockets, quilting, style } = product.details;
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -73,7 +73,10 @@ export function productSchema(product: Product, category: Category) {
       ["Front closure", front],
       ["Pockets", pockets],
       ["Quilting", quilting],
-    ].map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+      ["Style", style],
+    ]
+      .filter(([, value]) => Boolean(value))
+      .map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
   };
 }
 

@@ -31,11 +31,12 @@ export type ColourVariant = {
 };
 
 export type ProductDetails = {
-  length: "Waist" | "Hip" | "Longline";
-  neck: string;
-  front: string;
-  pockets: string;
-  quilting: string;
+  length?: "Waist" | "Hip" | "Longline";
+  neck?: string;
+  front?: string;
+  pockets?: string;
+  quilting?: string;
+  style?: string;
 };
 
 export type Product = {
@@ -427,24 +428,84 @@ const matteBlackPhotos: Photo[] = [
   { src: "/products/classic-matte-black-puffer-jacket/4.webp", alt: "Classic Matte Black Puffer Jacket in black, three-quarter view", width: 1122, height: 1402 },
 ];
 
+const oatmealRibbedBeaniePhotos: Photo[] = [
+  { src: "/products/oatmeal-ribbed-beanie/1.webp", alt: "Oatmeal Ribbed Beanie in oatmeal, front view", width: 1122, height: 1122 },
+  { src: "/products/oatmeal-ribbed-beanie/2.webp", alt: "Oatmeal Ribbed Beanie in oatmeal, back view", width: 1122, height: 1122 },
+];
+
+const blackQuiltedBaseballCapPhotos: Photo[] = [
+  { src: "/products/black-quilted-baseball-cap/1.webp", alt: "Black Quilted Baseball Cap in black, front view", width: 1122, height: 1122 },
+  { src: "/products/black-quilted-baseball-cap/2.webp", alt: "Black Quilted Baseball Cap in black, back view", width: 1122, height: 1122 },
+];
+
+const taupeQuiltedBucketHatPhotos: Photo[] = [
+  { src: "/products/taupe-quilted-bucket-hat/1.webp", alt: "Taupe Quilted Bucket Hat in taupe, front view", width: 1122, height: 1122 },
+  { src: "/products/taupe-quilted-bucket-hat/2.webp", alt: "Taupe Quilted Bucket Hat in taupe, back view", width: 1122, height: 1122 },
+];
+
+const ivoryFauxFurTrapperHatPhotos: Photo[] = [
+  { src: "/products/ivory-faux-fur-trapper-hat/1.webp", alt: "Ivory Faux Fur Trapper Hat in ivory, front view", width: 1122, height: 1122 },
+  { src: "/products/ivory-faux-fur-trapper-hat/2.webp", alt: "Ivory Faux Fur Trapper Hat in ivory, back view", width: 1122, height: 1122 },
+];
+
+const camelWoolBeretPhotos: Photo[] = [
+  { src: "/products/camel-wool-beret/1.webp", alt: "Camel Wool Beret in camel, front view", width: 1122, height: 1122 },
+  { src: "/products/camel-wool-beret/2.webp", alt: "Camel Wool Beret in camel, back view", width: 1122, height: 1122 },
+];
+
+const navyCorduroyBaseballCapPhotos: Photo[] = [
+  { src: "/products/navy-corduroy-baseball-cap/1.webp", alt: "Navy Corduroy Baseball Cap in navy, front view", width: 1122, height: 748 },
+  { src: "/products/navy-corduroy-baseball-cap/2.webp", alt: "Navy Corduroy Baseball Cap in navy, back view", width: 1122, height: 748 },
+];
+
+const forestGreenCableKnitBeaniePhotos: Photo[] = [
+  { src: "/products/forest-green-cable-knit-beanie/1.webp", alt: "Forest Green Cable Knit Beanie in forest green, front view", width: 1122, height: 1025 },
+  { src: "/products/forest-green-cable-knit-beanie/2.webp", alt: "Forest Green Cable Knit Beanie in forest green, back view", width: 1122, height: 1025 },
+];
+
+const ivoryPomPomBeaniePhotos: Photo[] = [
+  { src: "/products/ivory-pom-pom-beanie/1.webp", alt: "Ivory Pom Pom Beanie in ivory, front view", width: 1122, height: 1886 },
+  { src: "/products/ivory-pom-pom-beanie/2.webp", alt: "Ivory Pom Pom Beanie in ivory, back view", width: 1122, height: 1886 },
+];
+
+const blackLeatherLookBaseballCapPhotos: Photo[] = [
+  { src: "/products/black-leather-look-baseball-cap/1.webp", alt: "Black Leather Look Baseball Cap in black, front view", width: 1122, height: 1892 },
+  { src: "/products/black-leather-look-baseball-cap/2.webp", alt: "Black Leather Look Baseball Cap in black, back view", width: 1122, height: 1892 },
+];
+
+const creamTeddyFleeceBucketHatPhotos: Photo[] = [
+  { src: "/products/cream-teddy-fleece-bucket-hat/1.webp", alt: "Cream Teddy Fleece Bucket Hat in cream, front view", width: 1122, height: 1905 },
+  { src: "/products/cream-teddy-fleece-bucket-hat/2.webp", alt: "Cream Teddy Fleece Bucket Hat in cream, back view", width: 1122, height: 1905 },
+];
+
 export const products: Product[] = [
-  { slug: "aurora-luxe-puffer-jacket", name: "Aurora Luxe Puffer Jacket", category: "long-sleeve", colour: "Black", summary: "A glossy black puffer with a high funnel collar and silver zips, cut to the waist.", featured: true, placeholder: true, price: null, details: { length: "Waist", neck: "High funnel collar", front: "Silver zip", pockets: "Two zip pockets", quilting: "Horizontal channels" }, photos: auroraPhotos },
-  { slug: "monarch-pearl-puffer-jacket", name: "Monarch Pearl Puffer Jacket", category: "long-sleeve", colour: "Champagne", summary: "A pearl-finish puffer with a high funnel collar and gold zips, cut to the waist.", featured: false, placeholder: true, price: null, details: { length: "Waist", neck: "High funnel collar", front: "Gold zip", pockets: "Two zip pockets", quilting: "Horizontal channels" }, photos: monarchPhotos },
-  { slug: "celestine-burgundy-puffer", name: "Celestine Burgundy Puffer", category: "long-sleeve", colour: "Burgundy", summary: "A glossy burgundy puffer with a detachable hood and silver zips, cut to the waist.", featured: true, placeholder: true, price: null, details: { length: "Waist", neck: "Detachable hood and high collar", front: "Silver zip", pockets: "Two zip pockets", quilting: "Chevron channels" }, photos: celestinePhotos },
-  { slug: "sage-green-hooded-puffer-jacket", name: "Sage Green Hooded Puffer Jacket", category: "long-sleeve", colour: "Sage", summary: "A quilted sage-green puffer with a hood, drawcord ties and black cuffs, cut to the hip.", featured: false, placeholder: true, price: null, details: { length: "Hip", neck: "Hood with drawcords", front: "Zip with a snap flap", pockets: "Two side pockets", quilting: "Horizontal channels" }, photos: sagePhotos },
-  { slug: "deep-plum-quilted-hooded-jacket", name: "Deep Plum Quilted Hooded Jacket", category: "long-sleeve", colour: "Deep Plum", summary: "A diamond-quilted deep plum jacket with a hood on drawcords, waist tabs and flap pockets, cut to the hip.", featured: false, placeholder: true, price: null, details: { length: "Hip", neck: "Hood with drawcords", front: "Silver zip", pockets: "Two flap pockets", quilting: "Diamond quilting" }, photos: deepPlumPhotos },
-  { slug: "navy-diamond-quilted-hooded-jacket", name: "Navy Diamond Quilted Hooded Jacket", category: "long-sleeve", colour: "Navy", summary: "A diamond-quilted navy jacket with a hood on drawcords, waist tabs and flap pockets, cut to the hip.", featured: false, placeholder: true, price: null, details: { length: "Hip", neck: "Hood with drawcords", front: "Silver zip", pockets: "Two flap pockets", quilting: "Diamond quilting" }, photos: navyJacketPhotos },
-  { slug: "burgundy-diamond-longline-coat", name: "Burgundy Diamond Quilted Longline Coat", category: "long-sleeve", colour: "Burgundy", summary: "A diamond-quilted burgundy longline coat with a corduroy collar, button front and flap pockets.", featured: false, placeholder: true, price: null, details: { length: "Longline", neck: "Corduroy collar", front: "Button front", pockets: "Two flap pockets", quilting: "Diamond quilting" }, photos: burgundyLonglinePhotos },
-  { slug: "classic-matte-black-puffer-jacket", name: "Classic Matte Black Puffer Jacket", category: "long-sleeve", colour: "Black", summary: "A matte black quilted puffer with a high stand collar, black zip front and elastic cuffs, cut to the hip.", featured: false, placeholder: true, price: null, details: { length: "Hip", neck: "High stand collar", front: "Black zip", pockets: "Two side pockets", quilting: "Horizontal channels" }, photos: matteBlackPhotos },
-  { slug: "navy-quilted-puffer-vest", name: "Navy Quilted Puffer Vest", category: "sleeveless", colour: "Navy", summary: "A quilted navy vest with a high collar and zip pockets, cut to the waist.", featured: false, placeholder: true, price: null, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two zip pockets", quilting: "Horizontal channels" }, photos: navyVestPhotos },
-  { slug: "teal-chevron-puffer-vest", name: "Teal Chevron Puffer Vest", category: "sleeveless", colour: "Teal", summary: "A chevron-quilted teal vest with a stand collar and snap front, cut to the waist.", featured: false, placeholder: true, price: null, details: { length: "Waist", neck: "Stand collar", front: "Snap front over a zip", pockets: "Two zip pockets", quilting: "Chevron quilting" }, photos: tealVestPhotos },
-  { slug: "plum-quilted-puffer-vest", name: "Plum Quilted Puffer Vest", category: "sleeveless", colour: "Plum", summary: "A quilted plum vest with a high collar, zip front and zip pockets, cut to the waist.", featured: true, placeholder: true, price: null, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two zip pockets", quilting: "Diamond and chevron quilting" }, photos: plumVestPhotos, variants: [
+  { slug: "aurora-luxe-puffer-jacket", name: "Aurora Luxe Puffer Jacket", category: "long-sleeve", colour: "Black", summary: "A glossy black puffer with a high funnel collar and silver zips, cut to the waist.", featured: true, placeholder: true, price: 149, details: { length: "Waist", neck: "High funnel collar", front: "Silver zip", pockets: "Two zip pockets", quilting: "Horizontal channels" }, photos: auroraPhotos },
+  { slug: "monarch-pearl-puffer-jacket", name: "Monarch Pearl Puffer Jacket", category: "long-sleeve", colour: "Champagne", summary: "A pearl-finish puffer with a high funnel collar and gold zips, cut to the waist.", featured: false, placeholder: true, price: 149, details: { length: "Waist", neck: "High funnel collar", front: "Gold zip", pockets: "Two zip pockets", quilting: "Horizontal channels" }, photos: monarchPhotos },
+  { slug: "celestine-burgundy-puffer", name: "Celestine Burgundy Puffer", category: "long-sleeve", colour: "Burgundy", summary: "A glossy burgundy puffer with a detachable hood and silver zips, cut to the waist.", featured: true, placeholder: true, price: 139, details: { length: "Waist", neck: "Detachable hood and high collar", front: "Silver zip", pockets: "Two zip pockets", quilting: "Chevron channels" }, photos: celestinePhotos },
+  { slug: "sage-green-hooded-puffer-jacket", name: "Sage Green Hooded Puffer Jacket", category: "long-sleeve", colour: "Sage", summary: "A quilted sage-green puffer with a hood, drawcord ties and black cuffs, cut to the hip.", featured: false, placeholder: true, price: 98, details: { length: "Hip", neck: "Hood with drawcords", front: "Zip with a snap flap", pockets: "Two side pockets", quilting: "Horizontal channels" }, photos: sagePhotos },
+  { slug: "deep-plum-quilted-hooded-jacket", name: "Deep Plum Quilted Hooded Jacket", category: "long-sleeve", colour: "Deep Plum", summary: "A diamond-quilted deep plum jacket with a hood on drawcords, waist tabs and flap pockets, cut to the hip.", featured: false, placeholder: true, price: 89, details: { length: "Hip", neck: "Hood with drawcords", front: "Silver zip", pockets: "Two flap pockets", quilting: "Diamond quilting" }, photos: deepPlumPhotos },
+  { slug: "navy-diamond-quilted-hooded-jacket", name: "Navy Diamond Quilted Hooded Jacket", category: "long-sleeve", colour: "Navy", summary: "A diamond-quilted navy jacket with a hood on drawcords, waist tabs and flap pockets, cut to the hip.", featured: false, placeholder: true, price: 95, details: { length: "Hip", neck: "Hood with drawcords", front: "Silver zip", pockets: "Two flap pockets", quilting: "Diamond quilting" }, photos: navyJacketPhotos },
+  { slug: "burgundy-diamond-longline-coat", name: "Burgundy Diamond Quilted Longline Coat", category: "long-sleeve", colour: "Burgundy", summary: "A diamond-quilted burgundy longline coat with a corduroy collar, button front and flap pockets.", featured: false, placeholder: true, price: 119, details: { length: "Longline", neck: "Corduroy collar", front: "Button front", pockets: "Two flap pockets", quilting: "Diamond quilting" }, photos: burgundyLonglinePhotos },
+  { slug: "classic-matte-black-puffer-jacket", name: "Classic Matte Black Puffer Jacket", category: "long-sleeve", colour: "Black", summary: "A matte black quilted puffer with a high stand collar, black zip front and elastic cuffs, cut to the hip.", featured: false, placeholder: true, price: 89, details: { length: "Hip", neck: "High stand collar", front: "Black zip", pockets: "Two side pockets", quilting: "Horizontal channels" }, photos: matteBlackPhotos },
+  { slug: "navy-quilted-puffer-vest", name: "Navy Quilted Puffer Vest", category: "sleeveless", colour: "Navy", summary: "A quilted navy vest with a high collar and zip pockets, cut to the waist.", featured: false, placeholder: true, price: 65, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two zip pockets", quilting: "Horizontal channels" }, photos: navyVestPhotos },
+  { slug: "teal-chevron-puffer-vest", name: "Teal Chevron Puffer Vest", category: "sleeveless", colour: "Teal", summary: "A chevron-quilted teal vest with a stand collar and snap front, cut to the waist.", featured: false, placeholder: true, price: 65, details: { length: "Waist", neck: "Stand collar", front: "Snap front over a zip", pockets: "Two zip pockets", quilting: "Chevron quilting" }, photos: tealVestPhotos },
+  { slug: "plum-quilted-puffer-vest", name: "Plum Quilted Puffer Vest", category: "sleeveless", colour: "Plum", summary: "A quilted plum vest with a high collar, zip front and zip pockets, cut to the waist.", featured: true, placeholder: true, price: 65, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two zip pockets", quilting: "Diamond and chevron quilting" }, photos: plumVestPhotos, variants: [
     { colour: "Plum", photos: plumVestPhotos },
     { colour: "Emerald", photos: emeraldVestPhotos },
   ] },
-  { slug: "copper-rust-quilted-puffer-vest", name: "Copper Rust Quilted Puffer Vest", category: "sleeveless", colour: "Copper Rust", summary: "A diamond-quilted copper-rust vest with a high collar and zip pockets, cut to the waist.", featured: true, placeholder: true, price: null, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two zip pockets", quilting: "Diamond quilting" }, photos: copperVestPhotos },
-  { slug: "burgundy-red-utility-quilted-vest", name: "Burgundy Red Utility Puffer Vest", category: "sleeveless", colour: "Burgundy Red", summary: "A quilted burgundy-red vest with a high collar, zip front and two flap pockets, cut to the waist.", featured: false, placeholder: true, price: null, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two flap pockets", quilting: "Horizontal channels" }, photos: burgundyVestPhotos },
-  { slug: "olive-green-utility-quilted-vest", name: "Olive Green Utility Puffer Vest", category: "sleeveless", colour: "Olive Green", summary: "A quilted olive-green utility vest with a high collar on drawcords, corduroy trim and flap pockets, cut to the waist.", featured: false, placeholder: true, price: null, details: { length: "Waist", neck: "High collar with drawcords", front: "Zip", pockets: "Two flap pockets", quilting: "Horizontal channels with corduroy trim" }, photos: oliveUtilityVestPhotos },
+  { slug: "copper-rust-quilted-puffer-vest", name: "Copper Rust Quilted Puffer Vest", category: "sleeveless", colour: "Copper Rust", summary: "A diamond-quilted copper-rust vest with a high collar and zip pockets, cut to the waist.", featured: true, placeholder: true, price: 65, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two zip pockets", quilting: "Diamond quilting" }, photos: copperVestPhotos },
+  { slug: "burgundy-red-utility-quilted-vest", name: "Burgundy Red Utility Puffer Vest", category: "sleeveless", colour: "Burgundy Red", summary: "A quilted burgundy-red vest with a high collar, zip front and two flap pockets, cut to the waist.", featured: false, placeholder: true, price: 65, details: { length: "Waist", neck: "High collar", front: "Zip", pockets: "Two flap pockets", quilting: "Horizontal channels" }, photos: burgundyVestPhotos },
+  { slug: "olive-green-utility-quilted-vest", name: "Olive Green Utility Puffer Vest", category: "sleeveless", colour: "Olive Green", summary: "A quilted olive-green utility vest with a high collar on drawcords, corduroy trim and flap pockets, cut to the waist.", featured: false, placeholder: true, price: 65, details: { length: "Waist", neck: "High collar with drawcords", front: "Zip", pockets: "Two flap pockets", quilting: "Horizontal channels with corduroy trim" }, photos: oliveUtilityVestPhotos },
+  { slug: "oatmeal-ribbed-beanie", name: "Oatmeal Ribbed Beanie", category: "caps-hats", colour: "Oatmeal", summary: "A ribbed knit beanie with a deep fold-up cuff for cold walks.", featured: false, placeholder: true, price: 34, details: { style: "Ribbed knit with a fold-up cuff" }, photos: oatmealRibbedBeaniePhotos },
+  { slug: "black-quilted-baseball-cap", name: "Black Quilted Baseball Cap", category: "caps-hats", colour: "Black", summary: "A quilted black baseball cap with a curved brim and an adjustable strap at the back.", featured: false, placeholder: true, price: 38, details: { style: "Quilted cap with a curved brim and back strap" }, photos: blackQuiltedBaseballCapPhotos },
+  { slug: "taupe-quilted-bucket-hat", name: "Taupe Quilted Bucket Hat", category: "caps-hats", colour: "Taupe", summary: "A diamond-quilted taupe bucket hat with a wide brim that keeps drizzle off your face.", featured: false, placeholder: true, price: 36, details: { style: "Diamond quilting with a downturned brim" }, photos: taupeQuiltedBucketHatPhotos },
+  { slug: "ivory-faux-fur-trapper-hat", name: "Ivory Faux Fur Trapper Hat", category: "caps-hats", colour: "Ivory", summary: "An ivory faux fur trapper hat with warm earflaps for the coldest days.", featured: false, placeholder: true, price: 48, details: { style: "Faux fur with earflaps" }, photos: ivoryFauxFurTrapperHatPhotos },
+  { slug: "camel-wool-beret", name: "Camel Wool Beret", category: "caps-hats", colour: "Camel", summary: "A soft camel beret with a small stem on top, a classic shape that suits any puffer.", featured: false, placeholder: true, price: 55, details: { style: "Soft beret with a small top stem" }, photos: camelWoolBeretPhotos },
+  { slug: "navy-corduroy-baseball-cap", name: "Navy Corduroy Baseball Cap", category: "caps-hats", colour: "Navy", summary: "A navy corduroy baseball cap with a curved brim and an adjustable strap at the back.", featured: false, placeholder: true, price: 44, details: { style: "Corduroy cap with a curved brim and back strap" }, photos: navyCorduroyBaseballCapPhotos },
+  { slug: "forest-green-cable-knit-beanie", name: "Forest Green Cable Knit Beanie", category: "caps-hats", colour: "Forest Green", summary: "A forest green cable knit beanie with a ribbed fold-up cuff.", featured: false, placeholder: true, price: 42, details: { style: "Cable knit with a ribbed cuff" }, photos: forestGreenCableKnitBeaniePhotos },
+  { slug: "ivory-pom-pom-beanie", name: "Ivory Pom Pom Beanie", category: "caps-hats", colour: "Ivory", summary: "An ivory cable knit beanie with a pom pom on top and a ribbed cuff.", featured: false, placeholder: true, price: 44, details: { style: "Cable knit with a pom pom and ribbed cuff" }, photos: ivoryPomPomBeaniePhotos },
+  { slug: "black-leather-look-baseball-cap", name: "Black Leather Look Baseball Cap", category: "caps-hats", colour: "Black", summary: "A black leather-look baseball cap with a curved brim and an adjustable strap at the back.", featured: false, placeholder: true, price: 28, details: { style: "Leather-look cap with a curved brim and back strap" }, photos: blackLeatherLookBaseballCapPhotos },
+  { slug: "cream-teddy-fleece-bucket-hat", name: "Cream Teddy Fleece Bucket Hat", category: "caps-hats", colour: "Cream", summary: "A cream teddy fleece bucket hat with a wide brim, soft and warm for cold days.", featured: false, placeholder: true, price: 38, details: { style: "Teddy fleece with a wide brim" }, photos: creamTeddyFleeceBucketHatPhotos },
 ];
 
 export const apparelSizes = ["XS", "S", "M", "L", "XL"];
@@ -505,4 +566,46 @@ export function galleryForProduct(product: Product): Photo[] {
 // The colours a product is sold in. A product without variants has one colour.
 export function colourOptionsFor(product: Product): ColourVariant[] {
   return product.variants ?? [{ colour: product.colour, photos: galleryForProduct(product) }];
+}
+
+// A jacket or coat on the homepage rail. Only styles with both a front and a
+// back photo are listed, because the rail flips between the two.
+export type RailJacket = {
+  slug: string;
+  name: string;
+  colour: string;
+  summary: string;
+  price: number | null;
+  sizes: string[];
+  details: ProductDetails;
+  front: Photo;
+  back: Photo;
+  gallery: Photo[];
+};
+
+const cutout = (p: Photo): Photo => ({ ...p, src: p.src.replace(/.webp$/, "-cutout.webp") });
+
+export function railJackets(): RailJacket[] {
+  return products
+    .filter((p) => p.category === "long-sleeve")
+    .flatMap((p) => {
+      const gallery = galleryForProduct(p);
+      const front = gallery.find((g) => /front view/.test(g.alt));
+      const back = gallery.find((g) => /back view/.test(g.alt));
+      if (!front || !back) return [];
+      return [
+        {
+          slug: p.slug,
+          name: p.name,
+          colour: p.colour,
+          summary: p.summary,
+          price: p.price,
+          sizes: sizesFor(p.category),
+          details: p.details,
+          front: cutout(front),
+          back: cutout(back),
+          gallery,
+        },
+      ];
+    });
 }
