@@ -15,10 +15,12 @@ const HOLD_MS = 4800;
 // zooms by itself. Every description stays in the page for search engines.
 export default function DetailZoom({
   photo,
+  video,
   details,
   children,
 }: {
   photo: Photo;
+  video?: { src: string };
   details: Detail[];
   children: React.ReactNode;
 }) {
@@ -61,7 +63,20 @@ export default function DetailZoom({
     >
       <div className="dz__media">
         <div className="dz__zoom" style={style}>
-          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+          {video ? (
+            <video
+              src={video.src}
+              poster={photo.src}
+              aria-label={photo.alt}
+              muted
+              loop
+              playsInline
+              autoPlay={!reduce}
+              preload="metadata"
+            />
+          ) : (
+            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+          )}
         </div>
 
         <div className={`dz__spots${active === null ? " is-on" : ""}`}>
