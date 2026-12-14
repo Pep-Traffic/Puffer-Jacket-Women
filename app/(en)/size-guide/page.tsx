@@ -22,7 +22,13 @@ const crumbs = [
   { name: "Size guide", path: "/size-guide" },
 ];
 
-const sizes = ["XS", "S", "M", "L", "XL"];
+const chart = [
+  { size: "XS (2-4)", bust: "33-34", waist: "–", hip: "–", sleeve: "29 5/8-30" },
+  { size: "S (6)", bust: "35", waist: "28 1/2", hip: "38 1/2", sleeve: "30 3/8" },
+  { size: "M (8)", bust: "36", waist: "29 1/2", hip: "39 1/2", sleeve: "30 3/4" },
+  { size: "L (10)", bust: "37", waist: "31", hip: "41", sleeve: "31 1/8" },
+  { size: "XL (12)", bust: "38 1/2", waist: "32 1/2", hip: "42 1/2", sleeve: "31 1/2" },
+];
 
 const steps = [
   {
@@ -151,12 +157,12 @@ export default function SizeGuidePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {sizes.map((s) => (
-                    <tr key={s}>
-                      <th scope="row">{s}</th>
-                      <td>To confirm</td>
-                      <td>To confirm</td>
-                      <td>To confirm</td>
+                  {chart.map((row) => (
+                    <tr key={row.size}>
+                      <th scope="row">{row.size}</th>
+                      <td>{row.bust}</td>
+                      <td>{row.waist}</td>
+                      <td>{row.hip}</td>
                     </tr>
                   ))}
                 </tbody>
