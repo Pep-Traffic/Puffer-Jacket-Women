@@ -17,7 +17,7 @@ import {
   TShirt,
   Wind,
 } from "@phosphor-icons/react/dist/ssr";
-import { categories, photoForCategory, products, railJackets } from "@/lib/catalog";
+import { categories, products, railJackets, tilePhotoForCategory } from "@/lib/catalog";
 import { photos } from "@/lib/images";
 import { faqs } from "@/lib/faq";
 import { guides } from "@/lib/guides";
@@ -259,7 +259,7 @@ export default function HomePage() {
           </Reveal>
           <ul className="cats">
             {categories.map((c) => {
-              const photo = photoForCategory(c);
+              const photo = tilePhotoForCategory(c);
               return (
                 <li key={c.slug} className="cat">
                   <Link href={`/category/${c.slug}`} className="cat__link">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { photoForProduct, productBySlug } from "@/lib/catalog";
 import { priceLabel } from "@/lib/price";
 import PhotoFrame from "./PhotoFrame";
+import CartContactForm from "./CartContactForm";
 import { useCart } from "./CartProvider";
 
 export default function BagView() {
@@ -93,6 +94,8 @@ export default function BagView() {
           </Link>
         </div>
       </div>
+
+      <CartContactForm />
     </div>
   );
 }

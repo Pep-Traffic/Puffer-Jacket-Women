@@ -553,6 +553,22 @@ export function photoForCategory(category: Category): Photo {
   return category.photos[0];
 }
 
+// The product whose front photo shows each category tile on the homepage.
+// Accessories has no product photos yet, so it keeps its stock photo.
+const tileProductSlug: Record<string, string> = {
+  "long-sleeve": "aurora-luxe-puffer-jacket",
+  sleeveless: "navy-quilted-puffer-vest",
+  "caps-hats": "black-quilted-baseball-cap",
+};
+
+// A category tile photo: the front photo of a real product in the category, if
+// one is set in tileProductSlug, otherwise the category stock photo.
+export function tilePhotoForCategory(category: Category): Photo {
+  const slug = tileProductSlug[category.slug];
+  const product = slug ? productBySlug(slug) : undefined;
+  return product ? galleryForProduct(product)[0] : photoForCategory(category);
+}
+
 // The product gallery: the product's own photos if it has them. Otherwise its
 // stock photo first, then the other photos in its category, up to five views.
 export function galleryForProduct(product: Product): Photo[] {
