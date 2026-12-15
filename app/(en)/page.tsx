@@ -306,7 +306,7 @@ export default function HomePage() {
 
       <section className="section" aria-labelledby="detail-heading">
         <div className="container">
-          <DetailZoom photo={photos.heroYellowPuffer} video={{ src: "/videos/puffer-open-product.mp4" }} details={details}>
+          <DetailZoom photo={photos.heroYellowPuffer} details={details}>
             <h2 id="detail-heading">
               <Split>Look closely at a puffer jacket for women</Split>
             </h2>
