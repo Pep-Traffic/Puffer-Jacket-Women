@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Split from "@/components/Split";
-import { categories, productsIn, products, photoForCategory, stockedCategories, styleCount } from "@/lib/catalog";
+import { categories, productsIn, products, tilePhotoForCategory, stockedCategories, styleCount } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { faqs } from "@/lib/faq";
 import { breadcrumbSchema, faqSchema, itemListSchema } from "@/lib/seo";
@@ -59,7 +59,7 @@ export default function ShopPage() {
             {categories.map((c, i) => (
               <StaggerItem key={c.slug} className={`shop-tile${i < 2 ? " shop-tile--wide" : ""}`}>
                 <a href={`#${c.slug}`} className="shop-tile__link">
-                  <PhotoFrame photo={photoForCategory(c)} ratio="4 / 3" />
+                  <PhotoFrame photo={tilePhotoForCategory(c)} ratio="4 / 3" />
                   <span className="shop-tile__row">
                     <span className="shop-tile__name">{c.name}</span>
                     <span className="shop-tile__count">
@@ -108,7 +108,7 @@ export default function ShopPage() {
           >
             <div className="container shop-cat__layout">
               <Reveal className="shop-cat__media">
-                <PhotoFrame photo={photoForCategory(c)} ratio="4 / 5" />
+                <PhotoFrame photo={tilePhotoForCategory(c)} ratio="4 / 5" />
               </Reveal>
 
               <div className="shop-cat__body">
