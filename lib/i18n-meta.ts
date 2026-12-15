@@ -30,6 +30,9 @@ export function localizedMetadata(base: Metadata, lang: Locale, path: string): M
   const copy = key ? t(lang).pageMeta[key] : undefined;
   return {
     ...base,
+    // Untranslated pages repeat the English content, so they stay out of search.
+    // Google then lists only the English page.
+    ...(translated ? {} : { robots: { index: false, follow: true } }),
     ...(copy ? { title: { absolute: `${copy.title} | ${site.name}` }, description: copy.description } : {}),
     alternates: {
       ...base.alternates,

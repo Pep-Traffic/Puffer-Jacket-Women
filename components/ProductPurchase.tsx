@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Info, Ruler, ShieldCheck, Snowflake, Tag, TShirt } from "@phosphor-icons/react";
+import { Info, Ruler, ShieldCheck, Tag, TShirt } from "@phosphor-icons/react";
 import AddToBag from "./AddToBag";
 import ProductGallery from "./ProductGallery";
 import { Reveal, SettleImage } from "./Motion";
@@ -39,10 +39,6 @@ export default function ProductPurchase({ slug, name, summary, categoryName, siz
           <li>
             <Ruler size={28} aria-hidden="true" />
             <span>{sizing === "apparel" ? "XS to XL" : "One size"}</span>
-          </li>
-          <li>
-            <Snowflake size={28} aria-hidden="true" />
-            <span>Fill to confirm</span>
           </li>
           <li>
             <ShieldCheck size={28} aria-hidden="true" />

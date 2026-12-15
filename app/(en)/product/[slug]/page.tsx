@@ -20,11 +20,12 @@ import ProductCard from "@/components/ProductCard";
 import JsonLd from "@/components/JsonLd";
 import { FaqList } from "@/components/FaqList";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
+import { legacyProductSlugs, resolveProductSlug } from "@/lib/legacy";
 
 type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return [...products.map((p) => p.slug), ...Object.keys(legacyProductSlugs)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -33,7 +34,7 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = productBySlug(slug);
+  const product = productBySlug(resolveProductSlug(slug));
   if (!product) return {};
   const sizeLine = categoryBySlug(product.category)?.sizing === "apparel" ? "Sizes XS to XL." : "One size.";
   return pageMetadata({
@@ -46,7 +47,7 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const product = productBySlug(slug);
+  const product = productBySlug(resolveProductSlug(slug));
   const category = product ? categoryBySlug(product.category) : undefined;
   if (!product || !category) notFound();
 
@@ -139,7 +140,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           <Reveal className="pdp-details__head">
             <h2 id="details-heading"><Split>About this piece</Split></h2>
             <p className="muted-lede">
-              Shell, fill, fit and care for this style. Items marked to confirm are finalised before launch.
+              Details and care for this style.
             </p>
           </Reveal>
           <Reveal delay={0.05} className="pdp-details__body">
@@ -160,8 +161,6 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <>
                   <dt>Style</dt>
                   <dd>{style}</dd>
-                  <dt>Material</dt>
-                  <dd>To confirm</dd>
                 </>
               ) : (
                 <>
@@ -175,10 +174,6 @@ export default async function ProductPage({ params }: { params: Params }) {
                   <dd>{pockets}</dd>
                   <dt>Quilting</dt>
                   <dd>{quilting}</dd>
-                  <dt>Shell</dt>
-                  <dd>To confirm</dd>
-                  <dt>Fill</dt>
-                  <dd>To confirm</dd>
                 </>
               )}
               <dt>Care</dt>
